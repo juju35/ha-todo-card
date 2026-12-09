@@ -22,7 +22,7 @@ export const PANEL_KEY = "todo-panel";
 export const NEW_LIST_URL = "/config/integrations/dashboard/add?domain=local_todo";
 
 export const PANEL_STYLE = `
-  :host { display: block; min-height: 100%; background: var(--primary-background-color); color: var(--primary-text-color); --td-natural-width: auto; }
+  :host { display: block; min-height: 100%; background: transparent; color: var(--primary-text-color); --td-natural-width: auto; }
   :host::before { display: none; }
   .ppage { container: td-card / inline-size; }
   /* The cards' banner across the page: the wall, the picture on the right, the 10 px floor strip. */
