@@ -6,10 +6,12 @@ export const TODO_STYLE = `
   .due-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--secondary-text-color); }
   .check:disabled { cursor: default; opacity: .45; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tab { font: inherit; font-size: 13px; font-weight: 500; border: none; cursor: pointer; padding: 6px 12px; border-radius: 16px; min-height: 32px;
-         background: var(--secondary-background-color, rgba(127,127,127,.12)); color: var(--primary-text-color); display: inline-flex; align-items: center; gap: 6px; }
+  /* Text tabs, the active one underlined (ha-* charter: no filled pill). */
+  .tab { font: inherit; font-size: 13px; font-weight: 500; border: none; border-bottom: 2px solid transparent; cursor: pointer; padding: 6px 10px 4px; min-height: 32px;
+         box-sizing: border-box; background: transparent; color: var(--secondary-text-color); display: inline-flex; align-items: center; gap: 6px; }
+  .tab:hover { color: var(--primary-text-color); }
   .tab .n { font-weight: 400; color: var(--secondary-text-color); }
-  .tab[aria-selected="true"] { background: color-mix(in srgb, var(--td-accent) 16%, transparent); color: var(--td-accent-text); }
+  .tab[aria-selected="true"] { color: var(--primary-text-color); border-bottom-color: var(--td-accent); }
   .tab[aria-selected="true"] .n { color: inherit; }
   .tab:focus-visible { outline: 2px solid var(--primary-color, var(--td-accent)); outline-offset: 2px; }
   .adder { display: flex; gap: 8px; align-items: center; }
@@ -61,10 +63,9 @@ export const TODO_STYLE = `
   .row-end { display: flex; justify-content: flex-end; margin-top: 4px; }
   .alldone { display: flex; align-items: center; gap: 8px; color: var(--secondary-text-color); font-size: 14px; padding: 6px 0; }
   .alldone .icon { color: var(--td-ok); }
-  .modal .danger { margin-right: auto; color: color-mix(in srgb, var(--td-crit) 55%, var(--primary-text-color)); }
-  .modal .danger .icon { color: var(--td-crit); }
+  .modal .danger { margin-right: auto; }
   @container td-card (max-width: 300px) {
-    .tab { padding: 4px 10px; font-size: 12px; }
+    .tab { padding: 4px 8px 2px; font-size: 12px; }
     .text .s { font-size: 14px; }
     .hero-art { width: 88px; }
     .big b { font-size: 26px; }

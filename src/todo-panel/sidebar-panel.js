@@ -63,7 +63,7 @@ export const PANEL_STYLE = `
   main { max-width: 1100px; margin: 0 auto; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; }
   /* Tiles of the chart: neutral surface, round tinted pastille with the count as badge, name + coloured state line. */
   .ptiles { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .ptile { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; border-radius: 12px; box-sizing: border-box; --c: var(--td-idle);
+  .ptile { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; border-radius: 10px; box-sizing: border-box; --c: var(--td-idle);
            background: var(--card-background-color, #fff); border: 1px solid var(--divider-color, #e0e0e0); }
   .pastille { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--c);
               background: color-mix(in srgb, var(--c) 16%, transparent); }
@@ -81,8 +81,10 @@ export const PANEL_STYLE = `
   .ptools .adder .field { background: var(--card-background-color, #fff); }
   .sorts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .sorts .lbl { font-size: 13px; color: var(--secondary-text-color); }
-  .sort { all: unset; cursor: pointer; font-size: 13px; padding: 4px 12px; border-radius: 14px; border: 1px solid var(--divider-color, #e0e0e0); color: var(--secondary-text-color); }
-  .sort[aria-pressed="true"] { color: var(--td-accent-text); border-color: color-mix(in srgb, var(--td-accent) 50%, transparent); background: color-mix(in srgb, var(--td-accent) 10%, transparent); }
+  .sort { all: unset; cursor: pointer; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 18px; background: transparent;
+          border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); color: var(--primary-text-color); }
+  .sort:hover { background: color-mix(in srgb, var(--td-accent) 8%, transparent); border-color: color-mix(in srgb, var(--td-accent) 40%, transparent); }
+  .sort[aria-pressed="true"] { color: color-mix(in srgb, var(--td-accent) 40%, var(--primary-text-color, #212121)); border-color: color-mix(in srgb, var(--td-accent) 60%, transparent); }
   .sort:focus-visible { outline: 2px solid var(--primary-color, var(--td-accent)); }
   /* To do (two thirds) and Completed side by side on a wide page. */
   .pgrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
