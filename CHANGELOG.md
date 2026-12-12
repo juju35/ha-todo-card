@@ -5,6 +5,7 @@
 ### Fixes
 - Translations: a card built before its language file had loaded, and not yet on the page (the masonry view adds its cards one by one, a cached view keeps them detached, the iOS app's cold start), stayed in English. Every card given a config is now redrawn once the file is in, attached or not. A file that fails to load is fetched again after 1, 2, 4, 8 then 16 s, and the language picked in Home Assistant is fetched at once along with the page's.
 - Buttons follow the ha-* charter: outlined on a see-through face instead of a smoked or tinted fill, the main action (Add, Save, Create a list) with an accent outline and its icon in the accent colour, Delete the same in red, 18 px radius; the duration presets and the panel's order chips the same, the picked one with an accent outline. The card's list tabs are text tabs, the active one underlined, as in the panel. The panel's summary tiles have a 10 px radius.
+- Folded top bar: the tab pills and the round buttons look as in the other ha-* panels — a thin grey outline at rest, the selected tab and the active button outlined in the accent (1.5 px) with the icon in the accent, without a tinted fill.
 
 ## 1.5.8 - 2026-12-10
 
