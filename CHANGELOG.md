@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0 - 2026-12-22
+
+### Features
+- Add detail to the shopping scene in the illustrated header.
+
 ## 1.5.9 - 2026-12-10
 
 ### Fixes
