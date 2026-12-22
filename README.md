@@ -222,6 +222,7 @@ panel_custom:
       entity: todo.shopping                 # list opened first
       sort: manual                          # manual, due or alpha (until another order is picked on the page)
       hide_header: false                    # true: hide the banner (the tabs stay), non_admin: for non-administrators only
+      phone_header: normal                  # tall: 118 px header on phones, the picture under the title
       illustration_theme: auto              # auto, day or night
       badge: true                           # false: no count badge on the sidebar entry
 ```
@@ -301,6 +302,8 @@ The full card at 6 columns of a phone's Sections view and the mini card at its m
 | <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/panel-shopping.png" alt="panel shopping" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/panel-shopping-dark.png" alt="panel shopping dark" width="480"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/panel-edit.png" alt="panel edit popup" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/panel-edit-dark.png" alt="panel edit popup dark" width="480"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/panel-phone.png" alt="panel on a phone" width="195"> | <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/panel-phone-dark.png" alt="panel on a phone dark" width="195"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/phone.png" alt="On a phone" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/phone-dark.png" alt="On a phone, dark" width="260"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/phone-tall.png" alt="On a phone, tall header" width="260"> | <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/phone-tall-dark.png" alt="On a phone, tall header, dark" width="260"> |
 
 ## How it works
 

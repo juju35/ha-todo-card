@@ -3,5 +3,6 @@
 import "./sidebar-panel.js";
 import "./folded-top-bar.js";
 import "./core.js";
+import "./phone.js";
 import "./end-folded-top.js";
 import "./sidebar-badge.js";
