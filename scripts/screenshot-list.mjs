@@ -18,6 +18,9 @@ export const shots = twins([
   { file: "panel-shopping", type: "todo-panel", width: 960, config: { entity: "todo.courses" } },
   { file: "panel-edit", type: "todo-panel", width: 960, config: { entity: "todo.maison" }, clicks: ['[data-action="edit"][data-uid="m3"]'] },
   { file: "panel-phone", type: "todo-panel", width: 390, config: { entity: "todo.courses" } },
+  // On a phone, with the normal header and the tall one (`phone_header: tall`).
+  { file: "phone", type: "todo-panel", width: 390, height: 520, config: { entity: "todo.maison" } },
+  { file: "phone-tall", type: "todo-panel", width: 390, height: 520, config: { entity: "todo.maison", phone_header: "tall" } },
 ]);
 
 // One looping GIF per distinct animated state:

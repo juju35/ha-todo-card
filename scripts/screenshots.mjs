@@ -69,8 +69,8 @@ const page_html = (theme, width) => `<!doctype html><html><head><meta charset="u
 // Opens a card on a fresh page (its script declares top-level names, which cannot be evaluated twice in one page)
 // and mounts it with the mock hass of the shot's variant (scripts/mock-states.mjs). The page's clock is fixed at the
 // mocks' NOW and its time zone is UTC: countdowns, ages and "today / tomorrow" never move.
-async function openCard(browser, { file, type, config, theme, width, variant }) {
-  const page = await browser.newPage({ deviceScaleFactor: 2, viewport: { width: 1000, height: 2000 }, timezoneId: "UTC", locale: "en-US" });
+async function openCard(browser, { file, type, config, theme, width, height, variant }) {
+  const page = await browser.newPage({ deviceScaleFactor: 2, viewport: height ? { width: width + 32, height: height + 32 } : { width: 1000, height: 2000 }, timezoneId: "UTC", locale: "en-US" });
   await page.clock.setFixedTime(new Date(NOW));
   page.on("pageerror", (err) => {
     console.error(`pageerror (${file}): ${err.message}`);
@@ -153,7 +153,7 @@ for (const s of shots) {
   const box = await page.locator("#root").boundingBox();
   await page.screenshot({
     path: join(work, `${s.file}.png`),
-    clip: { x: 0, y: 0, width: s.width + 32, height: Math.ceil(box.height) + 32 },
+    clip: s.height ? { x: 16, y: 16, width: s.width, height: s.height } : { x: 0, y: 0, width: s.width + 32, height: Math.ceil(box.height) + 32 },
     animations: "disabled",
   });
   keep(join(work, `${s.file}.png`), `${s.file}.png`);

@@ -1,6 +1,7 @@
 // ── End of the folded top bar ──
 import { NEW_LIST_URL, PANEL_ICONS, PANEL_KEY, PANEL_SORTS, PANEL_STYLE } from "./sidebar-panel.js";
 import { todoPanelFold } from "./core.js";
+import { TODO_PHONE_CSS, todoPanelPhoneWatch } from "./phone.js";
 
 // Contrast (ha-* charter: soft-shadowed cards): the cards stand out from the page and their rows from the cards, in a
 // light theme (deeper soft shadow, rows tinted from the text colour) as in a dark one (cards raised a step with a thin
@@ -145,6 +146,7 @@ export class TodoPanel extends TodoCard {
   _afterUpdate() {
     super._afterUpdate();
     this.toggleAttribute?.("bare", this._bare());
+    this._phone?.();
     this._syncMenu();
     // The top bar folds on scroll; set up again when the banner comes back (option Hide the top bar)
     const top = this.shadowRoot?.querySelector?.(".pbanner") || null;
@@ -297,7 +299,7 @@ export class TodoPanel extends TodoCard {
 
   _render() {
     const m = this._resolve();
-    const style = `<style>${BASE_STYLE}${TODO_STYLE}${BANNER_STYLE}${PANEL_STYLE}${this._scheme()}</style>`;
+    const style = `<style>${BASE_STYLE}${TODO_STYLE}${BANNER_STYLE}${PANEL_STYLE}${TODO_PHONE_CSS}${this._scheme()}</style>`;
     const bare = this._bare();
     const dialog = this._dialog ? `<style>${DIALOG_STYLE}</style>${this._dialogHtml()}` : "";
     const error = this._error ? `<div class="errbar" role="alert">${esc(this._error)}</div>` : "";
@@ -505,4 +507,6 @@ export class TodoPanel extends TodoCard {
     return connected?.apply(this, args);
   };
 }
+// `phone_header: tall` in the panel's configuration
+todoPanelPhoneWatch(TodoPanel, (panel) => panel._config?.phone_header);
 define("todo-panel", TodoPanel);
