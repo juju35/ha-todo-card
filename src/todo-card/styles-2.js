@@ -144,7 +144,7 @@ export const sceneSvg = (shopping, state, uid) => {
       )
       .join("");
     const load = state === "done" ? '<rect x="-1" y="-24" width="7" height="8" rx="1" fill="#43a047"/><rect x="7" y="-26" width="6" height="10" rx="1" fill="#2f80ed"/><rect x="14" y="-23" width="7" height="7" rx="1" fill="#e5484d"/>' : "";
-    const trolley = `<g class="td-trolley"><g transform="translate(52 78)">${load}<path class="td-cart" d="M-8 -22H-4L0 -6H22L25 -18H-2"/><circle class="td-wheel" cx="2" cy="-2" r="2"/><circle class="td-wheel" cx="19" cy="-2" r="2"/></g></g>`;
+    const trolley = `<g class="td-trolley"><g transform="translate(52 78)">${load}<path class="td-cart" d="M-8 -22H-4L0 -6H22L25 -18H-2"/><path d="M3 -17l2 10m4 -10 1 10m5 -10 -1 10m7 -10 -2 10M0 -12h23" fill="none" stroke="#7594ad" stroke-width=".9"/><circle class="td-wheel" cx="2" cy="-2" r="2"/><circle class="td-wheel" cx="19" cy="-2" r="2"/></g></g>`;
     const tag = state === "overdue" ? '<g class="td-alert"><circle cx="194" cy="46" r="4.6"/><path d="M194 43.4v3M194 48.6v.1"/></g>' : "";
     body = `<g mask="url(#td-mask-${uid})">${shelves}</g>${trolley}${placedArt(true, state, 164, 44, 34, 36)}${tag}${state === "done" ? sparks : ""}`;
   } else {
@@ -152,7 +152,7 @@ export const sceneSvg = (shopping, state, uid) => {
     const note = state === "overdue" ? '<g class="td-note"><rect x="174" y="12" width="13" height="12" rx="1"/><path d="M180.5 14.6v4.2M180.5 21.2v.1"/></g>' : "";
     const magnet = state === "done" ? '<g class="td-magnet"><circle cx="180" cy="18" r="5"/><path d="M177.6 18.2l1.7 1.7 3.2-3.6"/></g>' : '<circle cx="180" cy="18" r="2.4" fill="#f5b400"/>';
     body = `<g mask="url(#td-mask-${uid})"><rect class="td-counter" x="0" y="54" width="122" height="2"/><rect class="td-cabinet" x="0" y="56" width="120" height="24"/>${doors}</g>
-      <g class="td-fridge"><rect class="td-fridge-body" x="150" y="6" width="44" height="74" rx="4"/><line class="td-fridge-line" x1="150" y1="32" x2="194" y2="32"/><rect class="td-handle" x="188" y="14" width="2" height="12" rx="1"/><rect class="td-handle" x="188" y="38" width="2" height="16" rx="1"/><circle cx="160" cy="14" r="2.4" fill="#e5484d"/>${magnet}${note}</g>
+      <g class="td-fridge"><rect class="td-fridge-body" x="150" y="6" width="44" height="74" rx="4"/><path d="M154 9h36m-36 67h36" stroke="#fff" opacity=".6"/><path d="M157 73h30" stroke="#708092" stroke-width="2" stroke-dasharray="1 2"/><line class="td-fridge-line" x1="150" y1="32" x2="194" y2="32"/><rect class="td-handle" x="188" y="14" width="2" height="12" rx="1"/><rect class="td-handle" x="188" y="38" width="2" height="16" rx="1"/><circle cx="160" cy="14" r="2.4" fill="#e5484d"/>${magnet}${note}</g>
       ${placedArt(false, state, 154, 36, 28, 33)}${state === "done" ? sparks : ""}`;
   }
   return `<div class="td-ground" aria-hidden="true"></div><svg class="td-scene" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">${fade}${body}</svg>`;
