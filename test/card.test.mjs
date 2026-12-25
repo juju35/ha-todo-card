@@ -450,3 +450,18 @@ test("the header's button opens the sidebar panel on the list shown, only with t
       assert.doesNotMatch((await mountWith(config, () => {}, Card)).html(), /<a class="open-panel"/);
     }
 });
+
+test("a click on the button to the panel, stopped just after a popup closes or while it is open, does not load the page", () => {
+  const card = new TodoCard();
+  let prevented = 0;
+  const press = () => card._onClick({ composedPath: () => [{ className: "open-panel", dataset: { focus: "open-panel" } }], stopPropagation() {}, preventDefault: () => prevented++ });
+  press();
+  assert.equal(prevented, 0, "in normal use, Home Assistant handles the link");
+  card._dialogClosedAt = Date.now();
+  press();
+  assert.equal(prevented, 1);
+  card._dialogClosedAt = 0;
+  card._dialog = {};
+  press();
+  assert.equal(prevented, 2);
+});
