@@ -1,5 +1,6 @@
 // STRINGS — "sl"; a missing key falls back to English.
 export default {
+  open_panel: "Odpri ploščo",
   lists: "Seznami",
   todo_n: "Za narediti: {n}",
   overdue_n: "Zamuja: {n}",

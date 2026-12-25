@@ -24,7 +24,7 @@ export const BASE_STYLE = `
   .chip-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .header { display: flex; align-items: center; gap: 10px; padding: 12px 12px 0; }
   /* The chip sits on the title's line, whether a subtitle follows or not. */
-  .header .zoom { align-self: flex-start; margin-top: 10px; }
+  .header :is(.zoom, .open-panel) { align-self: flex-start; margin-top: 10px; }
   .type-icon { position: relative; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none;
                --td-tint: var(--c, var(--td-accent)); background: color-mix(in srgb, var(--td-tint) 16%, transparent); transition: background-color .3s ease; }
   .type-icon .icon { width: 24px; height: 24px; fill: color-mix(in srgb, var(--td-tint) 60%, var(--primary-text-color)); transition: fill .3s ease; }
@@ -52,11 +52,11 @@ export const BASE_STYLE = `
   .btn.round { width: 36px; height: 36px; padding: 0; border-radius: 50%; flex: none; }
   .btn:disabled { opacity: .45; cursor: default; }
   .btn:focus-visible { outline: 2px solid var(--primary-color, var(--td-accent)); outline-offset: 2px; }
-  .zoom { all: unset; flex: none; cursor: pointer; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 50%;
+  :is(.zoom, .open-panel) { all: unset; flex: none; cursor: pointer; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 50%;
           display: grid; place-items: center; color: var(--secondary-text-color); }
-  .zoom .icon { width: 16px; height: 16px; }
-  .zoom:hover { background: color-mix(in srgb, var(--td-idle) 16%, transparent); color: var(--primary-text-color); }
-  .zoom:focus-visible { outline: 2px solid var(--primary-color, var(--td-accent)); outline-offset: 1px; }
+  :is(.zoom, .open-panel) .icon { width: 16px; height: 16px; }
+  :is(.zoom, .open-panel):hover { background: color-mix(in srgb, var(--td-idle) 16%, transparent); color: var(--primary-text-color); }
+  :is(.zoom, .open-panel):focus-visible { outline: 2px solid var(--primary-color, var(--td-accent)); outline-offset: 1px; }
   .line { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--secondary-text-color); min-width: 0; }
   .line .icon { width: 16px; height: 16px; }
   .line span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -223,7 +223,7 @@ export const watchOutside = (isOut, handler) => {
 // After a popup closes, clicks on the card are ignored this long (the second click of a double click).
 export const CONFIRM_GUARD_MS = 400;
 // Elements a click acts on, and how one is told from the others across renders (focus kept for keyboard users).
-export const FOCUS_SELECTOR = "[data-action], [data-entity], [data-keep]";
+export const FOCUS_SELECTOR = "[data-action], [data-entity], [data-keep], .open-panel";
 export const focusKey = (el) => {
   const data = Object.entries({ ...el.dataset });
   return data.length ? `${el.tagName}|${JSON.stringify(data)}` : "";

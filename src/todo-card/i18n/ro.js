@@ -1,5 +1,6 @@
 // STRINGS — "ro"; a missing key falls back to English.
 export default {
+  open_panel: "Deschide panoul",
   lists: "Liste",
   todo_n: "{n} de făcut",
   overdue_n: "{n} întârziate",

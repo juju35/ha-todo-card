@@ -1,5 +1,6 @@
 // STRINGS — "en" (the source every other language follows).
 export default {
+  open_panel: "Open the panel",
   lists: "Lists",
   todo_n: "{n} to do",
   overdue_n: "{n} overdue",

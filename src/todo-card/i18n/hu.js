@@ -1,5 +1,6 @@
 // STRINGS — "hu"; a missing key falls back to English.
 export default {
+  open_panel: "Panel megnyitása",
   lists: "Listák",
   todo_n: "{n} teendő",
   overdue_n: "{n} késésben",

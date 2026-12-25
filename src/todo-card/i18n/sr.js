@@ -1,5 +1,6 @@
 // STRINGS — "sr"; a missing key falls back to English.
 export default {
+  open_panel: "Отвори панел",
   lists: "Листе",
   todo_n: "За урадити: {n}",
   overdue_n: "Касни: {n}",

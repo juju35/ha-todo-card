@@ -233,6 +233,8 @@ The sidebar entry shows a **count badge** with the number of items to do in the 
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/panel.png" alt="panel" width="480"> | <img src="https://raw.githubusercontent.com/juju35/ha-todo-card/main/screenshots/panel-shopping-dark.png" alt="panel shopping dark" width="480"> |
 
+With the panel in your configuration, a round button at the top right of the cards' header opens it, on the list shown, whatever its `url_path`; it stays hidden for the users who cannot open the panel (`require_admin`).
+
 ## Screenshots
 
 ### Animations

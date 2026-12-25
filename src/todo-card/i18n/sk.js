@@ -1,5 +1,6 @@
 // STRINGS — "sk"; a missing key falls back to English.
 export default {
+  open_panel: "Otvoriť panel",
   lists: "Zoznamy",
   todo_n: "Na urobenie: {n}",
   overdue_n: "Po termíne: {n}",

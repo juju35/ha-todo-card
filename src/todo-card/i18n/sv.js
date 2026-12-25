@@ -1,5 +1,6 @@
 // STRINGS — "sv"; a missing key falls back to English.
 export default {
+  open_panel: "Öppna panelen",
   lists: "Listor",
   todo_n: "{n} att göra",
   overdue_n: "{n} försenade",
