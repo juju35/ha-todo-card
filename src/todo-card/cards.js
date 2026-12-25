@@ -242,14 +242,14 @@ export class TodoCard extends CardBase {
     const loading = sum.open === null || sum.open === undefined;
     const cls = loading && !sum.overdue ? "idle" : { overdue: "crit", done: "ok", pending: "accent" }[state];
     const icon = shopping ? ICONS.cart : ICONS.list;
-    if (this._config.illustration === false) return this._header({ icon, cls, title, sub, chip: sum.chip });
+    if (this._config.illustration === false) return this._header({ icon, cls, title, sub, chip: sum.chip, entity: sum.list?.entity });
     const night = isNight(this._hass, this._config);
     const chip = sum.chip ? `<span class="chip ${sum.chip.cls}" title="${esc(sum.chip.text)}" aria-label="${esc(sum.chip.text)}"><span class="dot"></span><span class="chip-text">${esc(sum.chip.text)}</span></span>` : "";
     const rest = sub && sub !== sum.chip?.text ? `<span class="txt">${esc(sub)}</span>` : "";
     return `<div class="td-banner td-${shopping ? "shop" : "todo"} td-${state}${night ? " night" : ""}">${sceneSvg(shopping, state, this._uid)}
       <div class="td-htext"><div class="type-icon ${cls}">${svgIcon(icon)}</div><div class="titles"><div class="tstack"><div class="trow"><div class="name">${esc(title)}</div>${chip}</div>${
         rest ? `<div class="sub" title="${esc(sub)}">${rest}</div>` : ""
-      }</div></div></div>${this._zoomButton()}</div>`;
+      }</div></div></div>${this._openPanel(sum.list?.entity)}${this._zoomButton()}</div>`;
   }
 
   // The banner's styles, only when it is shown.

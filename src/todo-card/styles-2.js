@@ -191,15 +191,16 @@ export const BANNER_STYLE = `
   .td-banner .type-icon .icon { fill: color-mix(in srgb, var(--c) 82%, #10283f); }
   .td-banner.night .type-icon { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
   .td-banner.night .type-icon .icon { fill: color-mix(in srgb, var(--c) 72%, #fff); }
-  /* The mini card's detail button: a frosted round button in the banner's top-right corner. */
-  .td-banner .zoom { all: unset; position: absolute; z-index: 2; top: 5px; right: 5px; margin: 0; cursor: pointer; width: 24px; height: 24px;
+  /* The button to the panel and the mini card's detail button: frosted round buttons in the banner's top-right corner. */
+  .td-banner :is(.zoom, .open-panel) { all: unset; position: absolute; z-index: 2; top: 5px; right: 5px; margin: 0; cursor: pointer; width: 24px; height: 24px;
                   border-radius: 50%; display: grid; place-items: center; box-sizing: border-box; color: #33506b; background: rgba(255,255,255,.55);
                   box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-  .td-banner .zoom .icon { width: 16px; height: 16px; }
-  .td-banner .zoom:hover { background: rgba(255,255,255,.75); color: #33506b; }
-  .td-banner.night .zoom { color: #ffffff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
-  .td-banner.night .zoom:hover { background: rgba(255,255,255,.22); color: #ffffff; }
-  .td-banner .zoom:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }
+  .td-banner :is(.zoom, .open-panel) .icon { width: 16px; height: 16px; }
+  .td-banner :is(.zoom, .open-panel):hover { background: rgba(255,255,255,.75); color: #33506b; }
+  .td-banner .open-panel:has(+ .zoom) { right: 33px; }
+  .td-banner.night :is(.zoom, .open-panel) { color: #ffffff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+  .td-banner.night :is(.zoom, .open-panel):hover { background: rgba(255,255,255,.22); color: #ffffff; }
+  .td-banner :is(.zoom, .open-panel):focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }
   /* Kitchen. */
   .td-counter { fill: #cfd9de; } .td-cabinet { fill: #fff; } .td-door { fill: #e8eef1; stroke: #cfd9de; stroke-width: .6; }
   .night .td-counter { fill: #3a4456; } .night .td-cabinet { fill: #323b4e; } .night .td-door { fill: #3d475c; stroke: #4a5568; }
@@ -231,14 +232,14 @@ export const BANNER_STYLE = `
   @keyframes td-blink { 50% { opacity: .25; } }
   @keyframes td-twinkle { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
   .td-spark { transform-box: fill-box; transform-origin: center; }
-  /* The mini card: the picture steps aside for the detail button in the top-right corner (5 + 24 px), its top shelf
+  /* The picture steps aside for the button in the top-right corner (5 + 24 px), its top shelf
      ending 7 px left of it, at full size. */
   @container td-card (min-width: 301px) {
-    .td-banner:has(> .zoom) .td-scene { right: 36px; }
-    .td-banner:has(> .zoom) .td-htext { right: calc(min(200px, 58%)); }
+    .td-banner:has(> :is(.zoom, .open-panel)) .td-scene { right: 36px; }
+    .td-banner:has(> :is(.zoom, .open-panel)) .td-htext { right: calc(min(200px, 58%)); }
   }
   /* A narrow card: no room for the picture beside the text, the wall and the floor stay. */
-  @container td-card (max-width: 300px) { .td-scene { display: none; } .td-htext { right: 36px; } }
+  @container td-card (max-width: 300px) { .td-scene { display: none; } .td-htext { right: 36px; } .td-banner:has(> .open-panel + .zoom) .td-htext { right: 64px; } }
 `;
 
 // The tick drawn in a checkbox.

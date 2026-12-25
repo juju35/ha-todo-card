@@ -113,7 +113,7 @@ export class CardBase extends HTMLElement {
     if (!h || !this._config) return null;
     const m = this._resolve();
     const ids = m ? this._entityIds(m) : [];
-    return [h.entities, h.devices, h.areas, h.language, h.locale, h.themes?.darkMode, Math.floor(Date.now() / 6e4), ...this._extraDeps(), ...ids.map((id) => h.states[id])];
+    return [h.entities, h.devices, h.areas, h.language, h.locale, h.themes?.darkMode, this._panelPath(), Math.floor(Date.now() / 6e4), ...this._extraDeps(), ...ids.map((id) => h.states[id])];
   }
 
   _extraDeps() {
@@ -317,10 +317,13 @@ export class CardBase extends HTMLElement {
     const path = ev.composedPath();
     const el = path.find((n) => n.dataset && (n.dataset.entity || n.dataset.action));
     if (!this._dialog && Date.now() - (this._dialogClosedAt ?? 0) < CONFIRM_GUARD_MS) {
+      // The button to the panel is a link: its click stopped here, the browser would load the whole page.
+      if (path.some((n) => n.className === "open-panel")) ev.preventDefault();
       ev.stopPropagation();
       return;
     }
     if (this._dialog) {
+      if (path.some((n) => n.className === "open-panel")) ev.preventDefault();
       ev.stopPropagation();
       const action = el?.dataset.action;
       if (action === "dialog_cancel" || (action === "dialog_backdrop" && path[0] === el)) return this._closeDialog();
@@ -417,7 +420,7 @@ export class CardBase extends HTMLElement {
   }
 
   // Header: the tinted round icon (its tint follows `cls`), the title and subtitle, the status chip on the title's line.
-  _header({ icon, cls = "accent", title, sub, chip, extra = "" }) {
+  _header({ icon, cls = "accent", title, sub, chip, extra = "", entity }) {
     return `
       <div class="header">
         <div class="type-icon ${cls}">${extra}${svgIcon(icon)}</div>
@@ -431,8 +434,23 @@ export class CardBase extends HTMLElement {
           }</div>
           ${sub ? `<div class="sub" title="${esc(sub)}">${esc(sub)}</div>` : ""}
         </div>
-        ${this._zoomButton()}
+        ${this._openPanel(entity)}${this._zoomButton()}
       </div>`;
+  }
+
+  // The address of the sidebar panel, wherever `panel_custom` puts it; undefined without it (Home Assistant leaves out
+  // of `hass.panels` the ones the user cannot open).
+  _panelPath() {
+    return Object.entries(this._hass?.panels || {}).find(([, p]) => p?.component_name === "custom" && p.config?._panel_custom?.name === "todo-panel")?.[0];
+  }
+
+  // The header's round button that opens the panel on the list shown (`entity`).
+  _openPanel(entity) {
+    const path = this._panelPath();
+    if (!path) return "";
+    const label = esc(this._t("open_panel"));
+    const href = `/${path}${entity ? `?entity_id=${encodeURIComponent(entity)}` : ""}`;
+    return `<a class="open-panel" data-focus="open-panel" href="${esc(href)}" title="${label}" aria-label="${label}">${svgIcon(ICONS.open)}</a>`;
   }
 
   _zoomButton() {

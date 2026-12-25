@@ -1,5 +1,6 @@
 // STRINGS — "el"; a missing key falls back to English.
 export default {
+  open_panel: "Άνοιγμα πίνακα",
   lists: "Λίστες",
   todo_n: "{n} εκκρεμή",
   overdue_n: "{n} καθυστερημένα",

@@ -1,5 +1,6 @@
 // STRINGS — "de"; a missing key falls back to English.
 export default {
+  open_panel: "Panel öffnen",
   lists: "Listen",
   todo_n: "{n} offen",
   overdue_n: "{n} überfällig",

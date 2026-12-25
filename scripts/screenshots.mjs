@@ -91,6 +91,7 @@ async function openCard(browser, { file, type, config, theme, width, height, var
         areas: data.areas,
         language: "en",
         locale: { language: "en" },
+        panels: { "todo-lists": { component_name: "custom", config: { _panel_custom: { name: "todo-panel" } } } },
         themes: { darkMode: theme === "dark" },
         callService: async () => {},
         callApi: async (_method, path) => answer(data.api, path.split("?")[0].split("/")[0]),

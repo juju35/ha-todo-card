@@ -439,3 +439,29 @@ test("the status pill sits on the title row right after the title, in both heade
     assert.doesNotMatch(html(), /td-titles/, "no fixed width threshold for the pill");
   }
 });
+
+test("the header's button opens the sidebar panel on the list shown, only with the panel", async () => {
+  const panels = { lists: { component_name: "custom", config: { _panel_custom: { name: "todo-panel" } } }, map: { component_name: "map" } };
+  const link = /<a class="open-panel" data-focus="open-panel" href="\/lists\?entity_id=todo\.courses" title="Open the panel" aria-label="Open the panel">/;
+  for (const Card of [TodoCard, TodoMiniCard])
+    for (const illustration of [true, false]) {
+      const config = { entity: "todo.courses", illustration };
+      assert.match((await mountWith(config, (h) => Object.assign(h, { panels }), Card)).html(), link);
+      assert.doesNotMatch((await mountWith(config, () => {}, Card)).html(), /<a class="open-panel"/);
+    }
+});
+
+test("a click on the button to the panel, stopped just after a popup closes or while it is open, does not load the page", () => {
+  const card = new TodoCard();
+  let prevented = 0;
+  const press = () => card._onClick({ composedPath: () => [{ className: "open-panel", dataset: { focus: "open-panel" } }], stopPropagation() {}, preventDefault: () => prevented++ });
+  press();
+  assert.equal(prevented, 0, "in normal use, Home Assistant handles the link");
+  card._dialogClosedAt = Date.now();
+  press();
+  assert.equal(prevented, 1);
+  card._dialogClosedAt = 0;
+  card._dialog = {};
+  press();
+  assert.equal(prevented, 2);
+});
