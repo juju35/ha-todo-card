@@ -41,6 +41,7 @@ export default {
   due_today_item: "I dag: {item}",
   done_n: "{n} klara",
   show_hero: "Visa sammanfattningen med illustration",
+  animations: "Animationer",
   illustration: "Animerad illustration",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatiskt: natt med ett mörkt tema, dag med ett ljust tema",

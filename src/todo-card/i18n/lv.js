@@ -41,6 +41,7 @@ export default {
   due_today_item: "Šodien: {item}",
   done_n: "Izdarīts: {n}",
   show_hero: "Rādīt ilustrēto kopsavilkumu",
+  animations: "Animācijas",
   illustration: "Animēta ilustrācija",
   illustration_theme: "Ilustrācijas motīvs",
   theme_auto: "Automātiski: nakts ar tumšu tēmu, diena ar gaišu tēmu",

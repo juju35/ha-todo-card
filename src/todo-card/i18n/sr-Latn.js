@@ -41,6 +41,7 @@ export default {
   due_today_item: "Za danas: {item}",
   done_n: "Urađeno: {n}",
   show_hero: "Prikaži ilustrovani rezime",
+  animations: "Animacije",
   illustration: "Animirana ilustracija",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Automatski: noć uz tamnu temu, dan uz svetlu temu",

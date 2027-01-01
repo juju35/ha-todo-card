@@ -41,6 +41,7 @@ export default {
   due_today_item: "Vandaag: {item}",
   done_n: "{n} gedaan",
   show_hero: "Samenvatting met illustratie tonen",
+  animations: "Animaties",
   illustration: "Geanimeerde illustratie",
   illustration_theme: "Thema van de illustratie",
   theme_auto: "Automatisch: nacht met een donker thema, dag met een licht thema",

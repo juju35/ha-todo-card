@@ -41,6 +41,7 @@ export default {
   due_today_item: "Na dnes: {item}",
   done_n: "Hotovo: {n}",
   show_hero: "Zobraziť ilustrovaný súhrn",
+  animations: "Animácie",
   illustration: "Animovaná ilustrácia",
   illustration_theme: "Téma ilustrácie",
   theme_auto: "Automaticky: noc s tmavou témou, deň so svetlou témou",

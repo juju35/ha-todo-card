@@ -41,6 +41,7 @@ export default {
   due_today_item: "На сьогодні: {item}",
   done_n: "Зроблено: {n}",
   show_hero: "Показувати зведення з ілюстрацією",
+  animations: "Анімації",
   illustration: "Анімована ілюстрація",
   illustration_theme: "Тема ілюстрації",
   theme_auto: "Автоматично: ніч з темною темою, день зі світлою темою",

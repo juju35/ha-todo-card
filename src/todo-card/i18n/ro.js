@@ -41,6 +41,7 @@ export default {
   due_today_item: "Pentru azi: {item}",
   done_n: "{n} făcute",
   show_hero: "Afișează rezumatul ilustrat",
+  animations: "Animații",
   illustration: "Ilustrație animată",
   illustration_theme: "Tema ilustrației",
   theme_auto: "Automat: noapte cu o temă întunecată, zi cu o temă luminoasă",

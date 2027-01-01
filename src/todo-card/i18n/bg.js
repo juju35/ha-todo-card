@@ -41,6 +41,7 @@ export default {
   due_today_item: "За днес: {item}",
   done_n: "Готови: {n}",
   show_hero: "Показване на илюстрираното резюме",
+  animations: "Анимации",
   illustration: "Анимирана илюстрация",
   illustration_theme: "Тема на илюстрацията",
   theme_auto: "Автоматично: нощ с тъмна тема, ден със светла тема",
