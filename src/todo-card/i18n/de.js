@@ -41,6 +41,7 @@ export default {
   due_today_item: "Heute fällig: {item}",
   done_n: "{n} erledigt",
   show_hero: "Zusammenfassung mit Illustration anzeigen",
+  animations: "Animationen",
   illustration: "Animierte Illustration",
   illustration_theme: "Thema der Illustration",
   theme_auto: "Automatisch: Nacht bei dunklem Thema, Tag bei hellem Thema",

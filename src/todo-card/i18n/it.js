@@ -41,6 +41,7 @@ export default {
   due_today_item: "In scadenza oggi: {item}",
   done_n: "{n} fatti",
   show_hero: "Mostra il riepilogo illustrato",
+  animations: "Animazioni",
   illustration: "Illustrazione animata",
   illustration_theme: "Tema dell’illustrazione",
   theme_auto: "Automatico: notte con un tema scuro, giorno con un tema chiaro",

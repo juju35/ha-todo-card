@@ -41,6 +41,7 @@ export default {
   due_today_item: "Ma esedékes: {item}",
   done_n: "Kész: {n}",
   show_hero: "Illusztrált összegzés megjelenítése",
+  animations: "Animációk",
   illustration: "Animált illusztráció",
   illustration_theme: "Az illusztráció témája",
   theme_auto: "Automatikus: éjszaka sötét témával, nappal világos témával",

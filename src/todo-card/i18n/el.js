@@ -41,6 +41,7 @@ export default {
   due_today_item: "Για σήμερα: {item}",
   done_n: "Ολοκληρώθηκαν: {n}",
   show_hero: "Εμφάνιση της εικονογραφημένης σύνοψης",
+  animations: "Κινούμενα σχέδια",
   illustration: "Κινούμενη εικονογράφηση",
   illustration_theme: "Θέμα εικονογράφησης",
   theme_auto: "Αυτόματο: νύχτα με σκούρο θέμα, μέρα με ανοιχτό θέμα",
